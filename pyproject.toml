@@ -1,0 +1,61 @@
+[tool.poetry]
+name = "xueqiu-crawler"
+version = "0.1.0"
+description = "雪球网数据爬虫，支持Cookie认证、三层递归爬取、CSV标准化输出"
+authors = ["Your Name <your.email@example.com>"]
+readme = "README.md"
+license = "MIT"
+
+[tool.poetry.dependencies]
+python = "^3.12"
+aiohttp = "^3.9.0"
+requests = "^2.31.0"
+playwright = "^1.40.0"
+beautifulsoup4 = "^4.12.0"
+lxml = "^5.1.0"
+pydantic = "^2.7.0"
+typer = "^0.9.0"
+rich = "^13.7.0"
+hydra-core = "^1.3.0"
+omegaconf = "^2.3.0"
+pandas = "^2.2.0"
+loguru = "^0.7.0"
+tenacity = "^8.2.0"
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^7.4.0"
+pytest-asyncio = "^0.23.0"
+pytest-cov = "^4.1.0"
+hypothesis = "^6.92.0"
+black = "^23.12.0"
+isort = "^5.13.0"
+ruff = "^0.1.0"
+mypy = "^1.8.0"
+pre-commit = "^3.6.0"
+
+[tool.poetry.scripts]
+xueqiu-crawler = "xueqiu_crawler.cli.main:app"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.black]
+line-length = 88
+target-version = ['py312']
+
+[tool.isort]
+profile = "black"
+line_length = 88
+
+[tool.ruff]
+line-length = 88
+target-version = "py312"
+select = ["E", "F", "I", "B", "W", "C4", "UP"]
+ignore = ["E501", "C901"]
+
+[tool.mypy]
+python_version = "3.12"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true

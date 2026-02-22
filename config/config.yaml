@@ -1,0 +1,45 @@
+defaults:
+  - base
+  - _self_
+
+crawler:
+  strategy: "hybrid"  # api, browser, hybrid
+  max_depth: 3
+  max_concurrent: 10
+  request_timeout: 30
+  user_agent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
+  
+storage:
+  backend: "csv"  # csv, sqlite
+  csv_path: "data/posts.csv"
+  db_path: "data/crawler.db"
+  use_cache: true
+  
+auth:
+  cookie_file: "cookies.json"
+  login_required: true
+  
+output:
+  fields:
+    - title
+    - link
+    - author
+    - publish_time
+    - summary
+    - full_text
+    - reply_count
+    - like_count
+  format: "csv"
+  encoding: "utf-8"
+  
+filters:
+  target_stock: "SH688598"
+  min_replies: 0
+  min_likes: 0
+  include_stock_related: true
+  
+logging:
+  level: "INFO"
+  file: "logs/crawler.log"
+  rotation: "10 MB"
+  retention: "30 days"
